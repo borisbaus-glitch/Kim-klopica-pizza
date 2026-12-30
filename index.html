@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIM KLOPICA PIZZA — Sombor</title>
+  <style>
+    :root {
+      --bg: #0D0D0D;
+      --surface: #181818;
+      --surface-2: #222222;
+      --border: #2A2A2A;
+      --accent: #FF6B00;
+      --accent-hover: #FF8533;
+      --text: #FFFFFF;
+      --muted: #B0B0B0;
+      --success: #25D366;
+      --danger: #E53935;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 30px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(13, 13, 13, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .brand span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .phone-btn {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .phone-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cart-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #0D0D0D;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .cart-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .cart-badge {
+      background: #0D0D0D;
+      color: #25D366;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    #cartHeaderTotal {
+      background: #0D0D0D;
+      color: #25D366;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* Layout */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 22px;
+      background: var(--accent);
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .promo-banner {
+      background: linear-gradient(135deg, #1E140B, #181818);
+      border: 1px solid rgba(255, 107, 0, 0.45);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .promo-banner strong {
+      color: var(--accent);
+    }
+
+    /* Configurator */
+    .config-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 20px;
+      margin-bottom: 42px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .config-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .step-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .step-badge {
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: rgba(255, 107, 0, 0.14);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .locked-base {
+      background: rgba(255, 107, 0, 0.12);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .locked-base strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .locked-base small {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .locked-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .opt-btn {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .opt-btn.selected {
+      border: 2px solid var(--success);
+      background: rgba(37, 211, 102, 0.16);
+      font-weight: 700;
+    }
+
+    .opt-price {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .opt-btn.selected .opt-price {
+      color: var(--success);
+    }
+
+    /* Sticky Summary */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px;
+      position: sticky;
+      top: 76px;
+    }
+
+    .summary-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+
+    .summary-list {
+      list-style: none;
+      margin-bottom: 14px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .summary-list li {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+      gap: 8px;
+    }
+
+    .summary-list li span:last-child {
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 14px 0;
+      padding-top: 8px;
+      border-top: 2px solid var(--border);
+    }
+
+    .summary-total span:last-child {
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #0D0D0D;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Filter Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: rgba(37, 211, 102, 0.16);
+      color: #FFFFFF;
+      border: 2px solid var(--success);
+      font-weight: 800;
+    }
+
+    /* Menu Cards */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .menu-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .menu-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .menu-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .menu-price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .add-btn {
+      background: var(--accent);
+      color: #0D0D0D;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Sides Picker Modal for ready-made pizzas */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      width: min(460px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+
+    .modal-header p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Cart Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(440px, 100%);
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 70;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-header h2 {
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+
+    .back-to-menu-btn {
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .back-to-menu-btn:hover {
+      background: var(--accent);
+      color: #0D0D0D;
+    }
+
+    .close-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+    }
+
+    .empty-cart p {
+      margin-bottom: 16px;
+    }
+
+    .cart-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .cart-item-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .cart-item-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .cart-item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: var(--danger);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .cart-form {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toggle-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      padding: 9px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .toggle-btn.active {
+      border: 2px solid var(--success);
+      background: rgba(37, 211, 102, 0.16);
+      color: var(--text);
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 58px;
+    }
+
+    .cart-footer {
+      padding: 10px 14px 14px;
+      border-top: 2px solid var(--accent);
+      background: #121212;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.7);
+    }
+
+    .footer-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .cart-footer .btn-secondary {
+      padding: 8px 10px;
+      font-size: 0.84rem;
+    }
+
+    .cart-footer .btn-wa {
+      padding: 11px 14px;
+      font-size: 0.94rem;
+    }
+
+    .cart-scroll-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--accent);
+      padding: 6px 0 2px;
+      font-weight: 600;
+    }
+
+    .totals-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .totals-row.grand {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .totals-row.grand span:last-child {
+      color: var(--accent);
+    }
+
+    .btn-wa {
+      width: 100%;
+      background: var(--success);
+      color: #0D0D0D;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-done {
+      background: #25D366 !important;
+      color: #0D0D0D !important;
+      border-color: #25D366 !important;
+    }
+
+    .toast {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      text-align: center;
+      transform: translateY(-100%);
+      background: #25D366;
+      color: #0D0D0D;
+      padding: 14px 16px;
+      border-radius: 0;
+      font-weight: 800;
+      font-size: 1rem;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>KIM KLOPICA PIZZA</h1>
+        <span>Njegoševa 11, Sombor · Pon–Sub 09–23h · Ned 16–23h</span>
+      </div>
+      <div class="header-actions">
+        <a class="phone-btn" href="tel:+381666454545">📞 066 6 454545</a>
+        <button class="cart-btn" id="openCartBtn" type="button" onclick="openCart()">
+          Korpa <span class="cart-badge" id="cartCount">0</span> <span id="cartHeaderTotal" style="margin-left:2px;">0 RSD</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="promo-banner">
+      <div><strong>Besplatna dostava u Somboru</strong> za 2 ili više celih pizza (33 cm)!</div>
+      <div>Standardna dostava: 200 RSD · Dostupno i na Wolt / Glovo</div>
+    </div>
+
+    <!-- KONFIGURATOR -->
+    <section id="konfigurator">
+      <h2 class="section-title">Sastavi svoju pizzu (33 cm)</h2>
+      <p class="section-sub">Podloga je fiksna i iznosi 300 RSD. Izaberi sos, sir, dodatke i priloge po svojoj meri.</p>
+
+      <div class="config-grid">
+        <div>
+          <div class="locked-base">
+            <div>
+              <strong>Podloga / testo (33 cm)</strong>
+              <small>Osnova uključena u svaku sastavljenu pizzu</small>
+            </div>
+            <div class="locked-price">300 RSD</div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title">Korak 1: Sos</div>
+              <span class="step-badge">Izaberi 1</span>
+            </div>
+            <div class="options-grid" id="sosOptions"></div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title">Korak 2: Sir</div>
+              <span class="step-badge">Izaberi 1</span>
+            </div>
+            <div class="options-grid" id="sirOptions"></div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title">Korak 3: Mesni dodaci</div>
+              <span class="step-badge">Više izbora</span>
+            </div>
+            <div class="options-grid" id="mesoOptions"></div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title">Korak 4: Povrće i ostalo</div>
+              <span class="step-badge">Više izbora</span>
+            </div>
+            <div class="options-grid" id="povrceOptions"></div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title">Korak 5: Prilozi i umaci uz pizzu</div>
+              <span class="step-badge">Više izbora</span>
+            </div>
+            <div class="options-grid" id="prilogConfigOptions"></div>
+          </div>
+        </div>
+
+        <aside class="summary-card">
+          <h3>Tvoja pizza (33 cm)</h3>
+          <ul class="summary-list" id="summaryList"></ul>
+          <div class="summary-total">
+            <span>Ukupno:</span>
+            <span id="configTotal">300 RSD</span>
+          </div>
+          <button class="btn-primary" id="addCustomPizzaBtn" type="button" onclick="addCustomPizzaToCart()">Dodaj u korpu</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MENI GOTOVIH PIZZA I PARČIĆA -->
+    <section id="meni">
+      <h2 class="section-title">Gotove pizze i pizza na parče</h2>
+      <p class="section-sub">Klikni „+ Dodaj“ da izabereš priloge uz pizzu ili je dodaš bez priloga.</p>
+
+      <div class="tabs" id="menuTabs">
+        <button class="tab-btn active" data-cat="sve">Sve</button>
+        <button class="tab-btn" data-cat="klasicne">Klasične</button>
+        <button class="tab-btn" data-cat="mesne">Ljute / Mesne</button>
+        <button class="tab-btn" data-cat="parcici">Parčići</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>
+      <strong style="color:#fff;">KIM KLOPICA PIZZA</strong><br />
+      Njegoševa 11, 25000 Sombor · Tel: 066 6 454545
+    </div>
+    <div>
+      Radno vreme: Pon–Sub 09:00–23:00 · Ned 16:00–23:00<br />
+      Narudžbine i preko Wolt i Glovo
+    </div>
+  </footer>
+
+  <!-- MODAL ZA IZBOR PRILOGA UZ GOTOVU PIZZU -->
+  <div class="modal-overlay" id="sidesModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalPizzaTitle">Izaberi priloge</h3>
+          <p id="modalPizzaDesc">Izaberi priloge / umake uz ovu pizzu (opciono)</p>
+        </div>
+        <button class="close-btn" type="button" onclick="closeSidesModal()" aria-label="Zatvori">✕</button>
+      </div>
+
+      <div class="options-grid" id="modalSidesOptions"></div>
+
+      <div class="modal-footer">
+        <div class="summary-total" style="margin:4px 0;padding-top:6px;">
+          <span>Ukupno:</span>
+          <span id="modalTotal">0 RSD</span>
+        </div>
+        <button class="btn-primary" type="button" onclick="confirmMenuItemWithSides()">Dodaj u korpu</button>
+        <button class="btn-secondary" type="button" onclick="closeSidesModal()">Odustani</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="overlay" id="overlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <h2>Tvoja korpa</h2>
+        <button class="back-to-menu-btn" onclick="orderMore()">← Nazad na izbor</button>
+      </div>
+      <button class="close-btn" id="closeCartBtn" aria-label="Zatvori">✕</button>
+    </div>
+
+    <div class="cart-body" id="cartBody"></div>
+
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="totals-row">
+        <span>Međuzbir</span>
+        <span id="subtotalText">0 RSD</span>
+      </div>
+      <div class="totals-row">
+        <span>Dostava</span>
+        <span id="deliveryText">0 RSD</span>
+      </div>
+      <div class="totals-row grand" style="margin-top:0;">
+        <span>Ukupno za naplatu</span>
+        <span id="grandTotalText">0 RSD</span>
+      </div>
+      <button class="btn-wa" id="whatsappBtn">Pošalji porudžbinu na WhatsApp</button>
+      <div class="footer-actions-row">
+        <button class="btn-secondary" id="orderMoreBtn">Poruči još</button>
+        <button class="btn-secondary" id="copyOrderBtn">Kopiraj tekst</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Dodato u korpu!</div>
+
+  <script>
+    const BASE_PRICE = 300;
+    const DELIVERY_FEE = 200;
+    const WA_NUMBER = "381666454545";
+
+    const SOS_OPTIONS = [
+      { id: "pelat", name: "Pelat klasik", price: 50 },
+      { id: "bbq", name: "BBQ sos", price: 80 },
+      { id: "bez_sosa", name: "Bez sosa", price: 0 }
+    ];
+
+    const SIR_OPTIONS = [
+      { id: "mocarela", name: "Mocarela / Kačkavalj", price: 150 },
+      { id: "dupli_sir", name: "Dupli sir", price: 250 },
+      { id: "bez_sira", name: "Bez sira", price: 0 }
+    ];
+
+    const MESO_OPTIONS = [
+      { id: "sunka", name: "Šunka", price: 120 },
+      { id: "kulen", name: "Kulen", price: 160 },
+      { id: "pecenica", name: "Pečenica", price: 160 },
+      { id: "slanina", name: "Slanina", price: 150 },
+      { id: "prsuta", name: "Pršuta", price: 220 },
+      { id: "piletina", name: "Piletina", price: 160 }
+    ];
+
+    const POVRCE_OPTIONS = [
+      { id: "sampinjoni", name: "Šampinjoni", price: 70 },
+      { id: "masline", name: "Masline", price: 70 },
+      { id: "kukuruz", name: "Kukuruz", price: 60 },
+      { id: "feferoni", name: "Feferoni", price: 60 },
+      { id: "rukola", name: "Rukola", price: 80 },
+      { id: "ceri", name: "Čeri paradajz", price: 70 },
+      { id: "jaje", name: "Jaje", price: 60 },
+      { id: "origano", name: "Origano", price: 0 }
+    ];
+
+    const SIDES = [
+      { id: "kecap", name: "Kečap", price: 40 },
+      { id: "majonez", name: "Majonez", price: 50 },
+      { id: "beli_luk", name: "Beli luk sos", price: 60 },
+      { id: "ljuti_sos", name: "Ljuti sos", price: 60 },
+      { id: "pavlaka", name: "Pavlaka", price: 60 },
+      { id: "tartar", name: "Tartar sos", price: 60 }
+    ];
+
+    const MENU_PIZZAS = [
+      { id: "margarita", name: "Margarita (33 cm)", desc: "Pelat, sir, origano", price: 650, cat: "klasicne", whole: true },
+      { id: "vezuvio", name: "Vezuvio (33 cm)", desc: "Pelat, sir, šunka, origano", price: 750, cat: "klasicne", whole: true },
+      { id: "kapricoza", name: "Kaprićoza (33 cm)", desc: "Pelat, sir, šunka, šampinjoni, origano", price: 800, cat: "klasicne", whole: true },
+      { id: "madjarica", name: "Kulen / Mađarica (33 cm)", desc: "Pelat, sir, kulen, feferoni", price: 880, cat: "mesne", whole: true },
+      { id: "kim_spec", name: "Kim Specijal (33 cm)", desc: "Pelat, sir, šunka, slanina, pečenica, šampinjoni, masline", price: 990, cat: "mesne", whole: true },
+      { id: "parce_marg", name: "Parče Margarita", desc: "1/4 pizze", price: 180, cat: "parcici", whole: false },
+      { id: "parce_kap", name: "Parče Kaprićoza", desc: "1/4 pizze", price: 220, cat: "parcici", whole: false }
+    ];
+
+    let config = {
+      sos: "pelat",
+      sir: "mocarela",
+      meso: [],
+      povrce: ["origano"],
+      prilozi: []
+    };
+
+    let selectedMenuPizza = null;
+    let modalSelectedSides = [];
+
+    let cart = [];
+    let fulfillment = "dostava"; // "dostava" | "preuzimanje"
+    let paymentMethod = "Pouzećem";
+    let customer = { ime: "", telefon: "", adresa: "", napomena: "" };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function flashTopCart() {
+      const topCart = document.getElementById("openCartBtn");
+      if (topCart) {
+        topCart.classList.add("btn-done");
+        setTimeout(() => topCart.classList.remove("btn-done"), 1200);
+      }
+    }
+
+    function renderConfig() {
+      const renderSingle = (elId, list, key) => {
+        document.getElementById(elId).innerHTML = list.map(o => `
+          <button class="opt-btn ${config[key] === o.id ? "selected" : ""}" onclick="selectSingle('${key}','${o.id}')">
+            <span>${o.name}</span>
+            <span class="opt-price">${o.price > 0 ? "+" + o.price : "0"} RSD</span>
+          </button>
+        `).join("");
+      };
+
+      const renderMulti = (elId, list, key) => {
+        document.getElementById(elId).innerHTML = list.map(o => `
+          <button class="opt-btn ${config[key].includes(o.id) ? "selected" : ""}" onclick="toggleMulti('${key}','${o.id}')">
+            <span>${o.name}</span>
+            <span class="opt-price">${o.price > 0 ? "+" + o.price : "0"} RSD</span>
+          </button>
+        `).join("");
+      };
+
+      renderSingle("sosOptions", SOS_OPTIONS, "sos");
+      renderSingle("sirOptions", SIR_OPTIONS, "sir");
+      renderMulti("mesoOptions", MESO_OPTIONS, "meso");
+      renderMulti("povrceOptions", POVRCE_OPTIONS, "povrce");
+      renderMulti("prilogConfigOptions", SIDES, "prilozi");
+
+      const sos = SOS_OPTIONS.find(x => x.id === config.sos);
+      const sir = SIR_OPTIONS.find(x => x.id === config.sir);
+      const meso = MESO_OPTIONS.filter(x => config.meso.includes(x.id));
+      const povrce = POVRCE_OPTIONS.filter(x => config.povrce.includes(x.id));
+      const prilozi = SIDES.filter(x => config.prilozi.includes(x.id));
+
+      const items = [
+        { name: "Podloga (33 cm)", price: BASE_PRICE },
+        sos, sir, ...meso, ...povrce, ...prilozi
+      ];
+
+      const total = items.reduce((s, i) => s + i.price, 0);
+
+      document.getElementById("summaryList").innerHTML = items.map(i => `
+        <li><span>${i.name}</span><span>${i.price} RSD</span></li>
+      `).join("");
+
+      document.getElementById("configTotal").textContent = `${total} RSD`;
+      updateLiveHeaderTotal();
+    }
+
+    function selectSingle(key, id) {
+      config[key] = id;
+      renderConfig();
+    }
+
+    function toggleMulti(key, id) {
+      if (config[key].includes(id)) {
+        config[key] = config[key].filter(x => x !== id);
+      } else {
+        config[key].push(id);
+      }
+      renderConfig();
+    }
+
+    function updateLiveHeaderTotal() {
+      const cartSum = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const sos = SOS_OPTIONS.find(x => x.id === config.sos);
+      const sir = SIR_OPTIONS.find(x => x.id === config.sir);
+      const meso = MESO_OPTIONS.filter(x => config.meso.includes(x.id));
+      const povrce = POVRCE_OPTIONS.filter(x => config.povrce.includes(x.id));
+      const prilozi = SIDES.filter(x => config.prilozi.includes(x.id));
+      const currentPizzaPrice = BASE_PRICE + [sos, sir, ...meso, ...povrce, ...prilozi].reduce((s, i) => s + i.price, 0);
+
+      const hdrTotal = document.getElementById("cartHeaderTotal");
+      if (hdrTotal) hdrTotal.textContent = `${cartSum + currentPizzaPrice} RSD`;
+    }
+
+    function resetConfig() {
+      config = {
+        sos: "pelat",
+        sir: "mocarela",
+        meso: [],
+        povrce: ["origano"],
+        prilozi: []
+      };
+      renderConfig();
+    }
+
+    function addCustomPizzaToCart() {
+      const sos = SOS_OPTIONS.find(x => x.id === config.sos);
+      const sir = SIR_OPTIONS.find(x => x.id === config.sir);
+      const meso = MESO_OPTIONS.filter(x => config.meso.includes(x.id));
+      const povrce = POVRCE_OPTIONS.filter(x => config.povrce.includes(x.id));
+      const prilozi = SIDES.filter(x => config.prilozi.includes(x.id));
+
+      const all = [sos, sir, ...meso, ...povrce, ...prilozi];
+      const price = BASE_PRICE + all.reduce((s, i) => s + i.price, 0);
+      const desc = "Podloga 33 cm, " + all.map(i => i.name).join(", ");
+
+      cart.push({
+        id: "custom_" + Date.now(),
+        name: "Sastavljena pizza (33 cm)",
+        desc,
+        price,
+        qty: 1,
+        whole: true
+      });
+      updateCartUI();
+      resetConfig();
+      showToast("Dodato u korpu! ✓");
+      flashTopCart();
+      const b = document.getElementById("addCustomPizzaBtn");
+      if (b) {
+        b.classList.add("btn-done");
+        b.textContent = "Dodato! ✓";
+        setTimeout(() => {
+          b.classList.remove("btn-done");
+          b.textContent = "Dodaj u korpu";
+        }, 1500);
+      }
+    }
+
+    function renderMenu(filter = "sve") {
+      const list = filter === "sve" ? MENU_PIZZAS : MENU_PIZZAS.filter(p => p.cat === filter);
+      document.getElementById("menuGrid").innerHTML = list.map(p => `
+        <div class="menu-card">
+          <div>
+            <h4>${p.name}</h4>
+            <p>${p.desc}</p>
+          </div>
+          <div class="menu-footer">
+            <span class="menu-price">${p.price} RSD</span>
+            <button class="add-btn" onclick="openSidesModal('${p.id}')">+ Dodaj</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openSidesModal(id) {
+      selectedMenuPizza = MENU_PIZZAS.find(p => p.id === id);
+      if (!selectedMenuPizza) return;
+      modalSelectedSides = [];
+      document.getElementById("modalPizzaTitle").textContent = selectedMenuPizza.name;
+      document.getElementById("modalPizzaDesc").textContent = selectedMenuPizza.desc + " — izaberi priloge (opciono)";
+      renderModalSides();
+      document.getElementById("sidesModal").classList.add("open");
+    }
+
+    function closeSidesModal() {
+      document.getElementById("sidesModal").classList.remove("open");
+      selectedMenuPizza = null;
+      modalSelectedSides = [];
+    }
+
+    function toggleModalSide(sideId) {
+      if (modalSelectedSides.includes(sideId)) {
+        modalSelectedSides = modalSelectedSides.filter(x => x !== sideId);
+      } else {
+        modalSelectedSides.push(sideId);
+      }
+      renderModalSides();
+    }
+
+    function renderModalSides() {
+      document.getElementById("modalSidesOptions").innerHTML = SIDES.map(s => `
+        <button type="button" class="opt-btn ${modalSelectedSides.includes(s.id) ? "selected" : ""}" onclick="toggleModalSide('${s.id}')">
+          <span>${s.name}</span>
+          <span class="opt-price">+${s.price} RSD</span>
+        </button>
+      `).join("");
+
+      const chosen = SIDES.filter(s => modalSelectedSides.includes(s.id));
+      const total = selectedMenuPizza.price + chosen.reduce((sum, s) => sum + s.price, 0);
+      document.getElementById("modalTotal").textContent = `${total} RSD`;
+    }
+
+    function confirmMenuItemWithSides() {
+      if (!selectedMenuPizza) return;
+      const chosen = SIDES.filter(s => modalSelectedSides.includes(s.id));
+      const sidesTotal = chosen.reduce((sum, s) => sum + s.price, 0);
+      const price = selectedMenuPizza.price + sidesTotal;
+      const desc = chosen.length > 0
+        ? `${selectedMenuPizza.desc} · Prilozi: ${chosen.map(s => s.name).join(", ")}`
+        : selectedMenuPizza.desc;
+      const itemName = selectedMenuPizza.name;
+
+      cart.push({
+        id: "menu_" + selectedMenuPizza.id + "_" + Date.now(),
+        name: itemName,
+        desc,
+        price,
+        qty: 1,
+        whole: selectedMenuPizza.whole
+      });
+
+      config.prilozi = [];
+      renderConfig();
+      updateCartUI();
+      closeSidesModal();
+      showToast(`${itemName} dodato u korpu! ✓`);
+      flashTopCart();
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function removeItem(idx) {
+      cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function getTotals() {
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const wholeCount = cart.reduce((s, i) => s + (i.whole ? i.qty : 0), 0);
+      let delivery = 0;
+      if (fulfillment === "dostava" && cart.length > 0) {
+        delivery = wholeCount >= 2 ? 0 : DELIVERY_FEE;
+      }
+      return { subtotal, delivery, wholeCount, total: subtotal + delivery };
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const subOnly = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const ccEl = document.getElementById("cartCount");
+      if (ccEl) ccEl.textContent = totalQty;
+      updateLiveHeaderTotal();
+
+      const body = document.getElementById("cartBody");
+      const footer = document.getElementById("cartFooter");
+
+      if (cart.length === 0) {
+        footer.style.display = "none";
+        body.innerHTML = `
+          <div class="empty-cart">
+            <p>Korpa je trenutno prazna.</p>
+            <button class="btn-secondary" onclick="orderMore()">Poruči još</button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.style.display = "flex";
+      const itemsHtml = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div class="cart-item-top">
+            <div>
+              <div class="cart-item-title">${item.name}</div>
+              <div class="cart-item-desc">${item.desc}</div>
+            </div>
+            <strong style="color:var(--accent);white-space:nowrap;">${item.price * item.qty} RSD</strong>
+          </div>
+          <div class="cart-item-bottom">
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+            </div>
+            <button class="remove-btn" onclick="removeItem(${idx})">Ukloni</button>
+          </div>
+        </div>
+      `).join("");
+
+      body.innerHTML = itemsHtml + `
+        <div class="cart-form">
+          <div class="toggle-row">
+            <button class="toggle-btn ${fulfillment === 'dostava' ? 'active' : ''}" onclick="setFulfillment('dostava')">Dostava</button>
+            <button class="toggle-btn ${fulfillment === 'preuzimanje' ? 'active' : ''}" onclick="setFulfillment('preuzimanje')">Lično preuzimanje</button>
+          </div>
+          <div class="field">
+            <label>Ime i prezime</label>
+            <input type="text" value="${customer.ime}" oninput="customer.ime=this.value" placeholder="Vaše ime" />
+          </div>
+          <div class="field">
+            <label>Telefon</label>
+            <input type="tel" value="${customer.telefon}" oninput="customer.telefon=this.value" placeholder="06x xxx xxxx" />
+          </div>
+          ${fulfillment === "dostava" ? `
+          <div class="field">
+            <label>Ulica i broj (Sombor)</label>
+            <input type="text" value="${customer.adresa}" oninput="customer.adresa=this.value" placeholder="Npr. Njegoševa 11" />
+          </div>` : ""}
+          <div class="field">
+            <label>Način plaćanja</label>
+            <select onchange="paymentMethod=this.value">
+              <option ${paymentMethod === "Pouzećem" ? "selected" : ""}>Pouzećem</option>
+              <option ${paymentMethod === "Kartica (Demo)" ? "selected" : ""}>Kartica (Demo)</option>
+              <option ${paymentMethod === "IPS QR (Demo)" ? "selected" : ""}>IPS QR (Demo)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Napomena (opciono)</label>
+            <textarea oninput="customer.napomena=this.value" placeholder="Npr. bez origana, interfon...">${customer.napomena}</textarea>
+          </div>
+        </div>
+      `;
+
+      const { subtotal, delivery, wholeCount, total } = getTotals();
+      document.getElementById("subtotalText").textContent = `${subtotal} RSD`;
+      document.getElementById("deliveryText").textContent = fulfillment === "preuzimanje"
+        ? "0 RSD (preuzimanje)"
+        : (wholeCount >= 2 ? "BESPLATNO (2+ pizze)" : `${delivery} RSD`);
+      document.getElementById("grandTotalText").textContent = `${total} RSD`;
+    }
+
+    function setFulfillment(mode) {
+      fulfillment = mode;
+      updateCartUI();
+    }
+
+    function openCart() {
+      document.getElementById("overlay").classList.add("open");
+      document.getElementById("cartDrawer").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("overlay").classList.remove("open");
+      document.getElementById("cartDrawer").classList.remove("open");
+    }
+
+    function orderMore() {
+      closeCart();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buildOrderText() {
+      const { subtotal, delivery, total } = getTotals();
+      const lines = [
+        "NOVA PORUDŽBINA — KIM KLOPICA PIZZA",
+        "-----------------------------------"
+      ];
+      cart.forEach(i => {
+        lines.push(`${i.qty}x ${i.name} — ${i.price * i.qty} RSD`);
+        if (i.desc) lines.push(`   (${i.desc})`);
+      });
+      lines.push("-----------------------------------");
+      lines.push(`Međuzbir: ${subtotal} RSD`);
+      lines.push(`Način: ${fulfillment === "dostava" ? "Dostava" : "Lično preuzimanje (Njegoševa 11)"}`);
+      lines.push(`Dostava: ${delivery} RSD`);
+      lines.push(`UKUPNO: ${total} RSD`);
+      lines.push(`Plaćanje: ${paymentMethod}`);
+      if (customer.ime) lines.push(`Ime: ${customer.ime}`);
+      if (customer.telefon) lines.push(`Telefon: ${customer.telefon}`);
+      if (fulfillment === "dostava" && customer.adresa) lines.push(`Adresa: ${customer.adresa}`);
+      if (customer.napomena) lines.push(`Napomena: ${customer.napomena}`);
+      return lines.join("\n");
+    }
+
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    document.getElementById("overlay").addEventListener("click", closeCart);
+    document.getElementById("orderMoreBtn").addEventListener("click", orderMore);
+
+    document.getElementById("whatsappBtn").addEventListener("click", () => {
+      const text = encodeURIComponent(buildOrderText());
+      window.open(`https://wa.me/${WA_NUMBER}?text=${text}`, "_blank");
+    });
+
+    document.getElementById("copyOrderBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(buildOrderText()).then(() => {
+        showToast("Porudžbina kopirana! ✓");
+      });
+    });
+
+    document.querySelectorAll("#menuTabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#menuTabs .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMenu(btn.dataset.cat);
+      });
+    });
+
+    document.getElementById("sidesModal").addEventListener("click", (e) => {
+      if (e.target.id === "sidesModal") closeSidesModal();
+    });
+
+    renderConfig();
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
